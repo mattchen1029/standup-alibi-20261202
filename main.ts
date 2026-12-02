@@ -35,6 +35,11 @@ function validateLine(line: string): void {
   if (!line.trim()) {
     throw new Error('line must not be only whitespace');
   }
+  // A stray leading or trailing space would be judged as part of the line,
+  // so refuse it rather than ship it.
+  if (line !== line.trim()) {
+    throw new Error('line must not start or end with whitespace');
+  }
 }
 
 function writeEntry(line: string, outDir: string): void {
